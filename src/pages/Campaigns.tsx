@@ -1,7 +1,7 @@
 /**
  * Campaigns Page - Wiki Loves Competitions
  */
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getCampaigns, type MediaFile } from '@/lib/wikimedia-api'
 
@@ -10,11 +10,15 @@ export default function Campaigns() {
     const [campaigns, setCampaigns] = useState<MediaFile[]>([])
     const [loading, setLoading] = useState(true)
 
-    useEffect(() => {
+    const load = useCallback(() => {
+        setLoading(true)
         getCampaigns(15)
             .then(setCampaigns)
+            .catch(() => setCampaigns([]))
             .finally(() => setLoading(false))
     }, [])
+
+    useEffect(load, [load])
 
     return (
         <div className="campaigns-page">
@@ -34,6 +38,11 @@ export default function Campaigns() {
 
                 {loading ? (
                     <div className="loading"><div className="spinner" /></div>
+                ) : campaigns.length === 0 ? (
+                    <div className="empty">
+                        <p>Couldn't load the campaigns. Check your connection and try again.</p>
+                        <button onClick={load}>Try again</button>
+                    </div>
                 ) : (
                     <div className="list">
                         {campaigns.map(c => (
@@ -75,14 +84,17 @@ export default function Campaigns() {
 
                 .banner {
                     padding: 30px 20px;
-                    background: linear-gradient(135deg, var(--accent), #a78bfa);
+                    background: var(--accent);
                     border-radius: 24px;
-                    color: white;
+                    color: var(--accent-fg);
                     margin-bottom: 24px;
                     text-align: center;
                 }
                 .banner h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
                 .banner p { font-size: 14px; opacity: 0.9; line-height: 1.4; }
+
+                .empty { text-align: center; color: var(--text-secondary, var(--text)); padding: 32px 16px; }
+                .empty button { margin-top: 16px; padding: 12px 20px; border-radius: 100px; background: var(--accent); color: var(--accent-fg); font-weight: 600; }
 
                 .list { display: flex; flex-direction: column; gap: 12px; }
                 

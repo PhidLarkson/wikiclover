@@ -5,12 +5,14 @@
  */
 
 import { useState, useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 import { useLanguage } from '@/context/LanguageContext'
 import { usePWA } from '@/context/PWAContext'
 
 export default function PWAInstall() {
   const { t } = useLanguage()
   const { canInstall, isInstalled, install } = usePWA()
+  const { pathname } = useLocation()
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
@@ -21,7 +23,8 @@ export default function PWAInstall() {
     }
   }, [canInstall, isInstalled])
 
-  if (!isVisible || isInstalled) return null
+  // Only on the feed, so it never covers a list or a form
+  if (!isVisible || isInstalled || pathname !== '/') return null
 
   return (
     <button className="pwa-mini-fab" onClick={install} aria-label={t('install.install')}>
@@ -40,7 +43,7 @@ export default function PWAInstall() {
       <style>{`
         .pwa-mini-fab {
           position: fixed;
-          bottom: 24px;
+          bottom: calc(104px + env(safe-area-inset-bottom, 0px));
           left: 24px;
           z-index: 100;
           display: flex;

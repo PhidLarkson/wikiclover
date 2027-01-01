@@ -126,7 +126,7 @@ export async function uploadToCommons(
         formData.append('token', csrfToken)
         formData.append('filename', params.filename)
         formData.append('text', buildInformationTemplate(params))
-        formData.append('comment', `Uploaded via WikiCommons Camera: ${params.description.slice(0, 100)}`)
+        formData.append('comment', `Uploaded via WikiClover Camera: ${params.description.slice(0, 100)}`)
         formData.append('file', blob, params.filename)
 
         // Make upload request

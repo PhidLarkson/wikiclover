@@ -1,52 +1,41 @@
 # WikiClover
 
-**Capture the world for Wikimedia Commons.**
+A phone-first app for finding, taking and sharing free photos on [Wikimedia Commons](https://commons.wikimedia.org).
 
-WikiClover is a modern Progressive Web App (PWA) that reimagines the experience of contributing to the world's largest free media repository. Inspired by premium social experiences, it makes browsing, capturing, and uploading heritage and nature photography seamless and beautiful.
+**[Open the app](https://wikiclover.vercel.app)**. You can browse without an account, and install it to your home screen.
 
-## Features
+![The photo feed, campaigns and settings in WikiClover](docs/screens.png)
 
-*   **Smart Feed**: Discover high-quality images from around the world (and nearby!) in a swipeable, edge-to-edge feed.
-*   **Nearby Discovery**: Find missing heritage sites around you using geolocation and contribute photos instantly.
-*   **Guest Mode**: Explore the Commons without needing an account immediately.
-*   **Accessibility First**: Built-in support for OpenDyslexic font, high contrast, reduced motion, and large text.
+- **Swipe through photos** that are featured, new or taken near you.
+- **Take and upload** your own, with your Wikimedia account.
+- **Join campaigns** such as Wiki Loves Africa and Wiki Loves Monuments.
+- **Make it readable** with OpenDyslexic, large text, high contrast and reduced motion.
 
-## contributing
+## Run it
 
-We welcome contributions! Whether you're a developer, designer, or wikimedian, help us build the best contribution tool for the movement.
+```bash
+git clone https://github.com/PhidLarkson/wikiclover.git
+cd wikiclover
+npm install
+npm run dev
+```
 
-### Getting Started
+It opens at `http://localhost:5173`. Browsing works straight away.
 
-1.  **Clone the repository**
-    ```bash
-    git clone https://github.com/PhidLarkson/wikiclover.git
-    cd wikiclover
-    ```
+To sign in and upload, register an [OAuth 2.0 client](https://meta.wikimedia.org/wiki/Special:OAuthConsumerRegistration/propose/oauth2) with the callback `http://localhost:5173/auth/callback`, leaving "confidential" unticked. Then:
 
-2.  **Install Dependencies**
-    ```bash
-    npm install
-    ```
+```bash
+cp .env.example .env    # add your client ID
+```
 
-3.  **Run Development Server**
-    ```bash
-    npm run dev
-    ```
-    Open `http://localhost:5173` to see the app.
+## Built with
 
-### Setting up Authenticated Uploads
+React, TypeScript, Vite, Leaflet and the Wikimedia Commons API. It has no server of its own: your sign-in stays in your browser.
 
-To test uploading features, you need a Wikimedia OAuth 2.0 consumer.
-1.  Register a new tool at [meta.wikimedia.org/wiki/Special:OAuthConsumerRegistration/propose](https://meta.wikimedia.org/wiki/Special:OAuthConsumerRegistration/propose).
-2.  Set the callback URL to `http://localhost:5173/auth/callback`.
-3.  Create a `.env` file based on `.env.example`:
-    ```bash
-    cp .env.example .env
-    ```
-4.  Add your Client ID to `.env`. (Client Secret is not required for this public client).
-
-
+Issues and pull requests are welcome.
 
 ## License
 
-This project is open source and available under the **MIT License**.
+[MIT](LICENSE). Photos belong to their authors, under the licence shown on each one.
+
+WikiClover is an independent project and is not affiliated with the Wikimedia Foundation.

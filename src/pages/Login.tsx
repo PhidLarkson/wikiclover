@@ -40,7 +40,7 @@ export default function Login() {
               <circle cx="5" cy="5" r="5.5" fill="#fde68a" opacity="0.4" />
             </g>
           </svg>
-          <h1 className="app-name">WikiCommons</h1>
+          <h1 className="app-name">WikiClover</h1>
           <p className="tagline">Capture. Share. Contribute.</p>
         </div>
 
